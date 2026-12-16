@@ -172,7 +172,11 @@
     <div class="card">
       <span class="label">install</span>
       <p>With Homebrew (macOS / Linux):</p>
-      <pre class="code">brew install budhash/tools/confix</pre>
+      <pre class="code">brew tap budhash/tools
+brew trust --formula budhash/tools/confix
+brew install confix</pre>
+      <p>Homebrew 6.0 made third-party taps untrusted by default, so the <code>brew trust</code> step is
+      required &mdash; without it <code>brew install</code> refuses to load the formula.</p>
       <p>Or grab the latest released script (branch-independent) and make it executable:</p>
       <pre class="code">curl -kL https://github.com/budhash/confix/releases/latest/download/confix &gt; confix
 chmod +x confix</pre>
