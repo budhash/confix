@@ -40,7 +40,13 @@ See Usage and Examples for more details.
 
 With [Homebrew](https://brew.sh) (macOS / Linux):
 
-    brew install budhash/tools/confix
+    brew tap budhash/tools
+    brew trust --formula budhash/tools/confix
+    brew install confix
+
+Homebrew 6.0 made third-party taps untrusted by default, so the `brew trust` step
+is required — without it, `brew install` refuses to load the formula at all. Use
+`brew trust budhash/tools` instead if you want the whole tap.
 
 Or download the latest released `confix` (branch-independent, always the most recent tag):
 
